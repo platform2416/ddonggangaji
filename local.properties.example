@@ -1,0 +1,4 @@
+# 이 파일을 복사해서 local.properties 로 이름을 바꾼 뒤 값을 채우세요.
+# (local.properties 는 깃허브에 올라가지 않습니다.)
+sdk.dir=안드로이드_SDK_경로
+KAKAO_REST_API_KEY=

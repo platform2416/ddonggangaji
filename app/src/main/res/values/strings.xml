@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">똥강아지</string>
+    <string name="settings_title">설정</string>
+
+    <!-- 큰 버튼 -->
+    <string name="ptt_idle">누르고\n말씀하세요</string>
+    <string name="ptt_listening">듣고 있어요…\n손을 떼면 연결돼요</string>
+    <string name="ptt_busy">찾고 있어요…\n잠시만요</string>
+    <string name="ptt_description">이 버튼을 누른 채로 말하고 손을 떼면 전화가 걸립니다</string>
+
+    <!-- 화면 위쪽 안내 -->
+    <string name="status_idle">누른 채로 말하고\n손을 떼면 전화가 걸려요</string>
+    <string name="status_listening">듣고 있어요</string>
+    <string name="status_wait">알아듣는 중이에요\n잠시만요</string>
+    <string name="status_calling">%1$s에게\n전화를 걸게요</string>
+    <string name="status_searching">%1$s 근처를\n찾고 있어요</string>
+    <string name="status_searching_generic">잘 들었어요\n찾아볼게요</string>
+    <string name="status_choose">누구에게\n전화할까요?</string>
+    <string name="status_retry">다시 한 번\n말씀해 주세요</string>
+    <string name="status_heard">이렇게 들었어요: %1$s</string>
+
+    <!-- 음성 안내(TTS) -->
+    <string name="tts_calling">%1$s에게 전화를 걸게요</string>
+    <string name="tts_choose_many">여러 명이 나와요. 큰 버튼 중에 하나를 눌러 주세요</string>
+    <string name="tts_place_found">가장 가까운 %1$s, %2$s 거리예요. 연결할게요</string>
+    <string name="tts_place_found_no_distance">가장 가까운 %1$s 입니다. 연결할게요</string>
+    <string name="tts_retry">다시 한 번 말씀해 주세요</string>
+    <string name="tts_no_place">근처에서 %1$s 을 찾지 못했어요. 지도에서 찾아볼게요</string>
+    <string name="tts_no_api_key">지도에서 직접 찾아볼게요</string>
+    <string name="tts_cancelled">취소했어요</string>
+    <string name="tts_wait">잠시만 기다려 주세요</string>
+    <string name="tts_short_press">버튼을 누른 채로 말한 다음 손을 떼 주세요</string>
+    <string name="tts_permission_needed">마이크를 쓸 수 있게 허락해 주세요</string>
+
+    <!-- 버튼 이름 -->
+    <string name="btn_map">지도에서 찾기</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_allow">허락할게요</string>
+    <string name="btn_later">나중에</string>
+    <string name="btn_open_settings">설정에서 허락하기</string>
+
+    <!-- 권한 안내 -->
+    <string name="permission_title">앱을 쓰려면\n허락이 필요해요</string>
+    <string name="permission_message">• 마이크 — 말로 알아듣기 위해\n• 연락처 — 이름으로 전화번호 찾기\n• 전화 — 바로 전화 걸기\n• 위치 — 근처 가게 찾기\n\n이 정보는 핸드폰 안에서만 쓰고, 어디로도 보내지 않아요.</string>
+    <string name="permission_denied_title">마이크를 쓸 수 없어요</string>
+    <string name="permission_denied_message">설정에서 마이크 허락을 켜 주시면\n말로 전화를 걸 수 있어요.</string>
+
+    <!-- 오류 안내 -->
+    <string name="error_no_recognizer">이 핸드폰에서는 음성 인식을 쓸 수 없어요.\n구글 앱을 설치해 주세요.</string>
+    <string name="error_network">인터넷 연결을\n확인해 주세요</string>
+    <string name="error_audio">마이크를 쓸 수 없어요\n다시 한 번 눌러 주세요</string>
+    <string name="error_busy">잠시 후에\n다시 말씀해 주세요</string>
+    <string name="error_permission">마이크 허락이 필요해요</string>
+    <string name="error_generic">잘 안 됐어요\n다시 한 번 말씀해 주세요</string>
+
+    <!-- 주변 검색 오류 -->
+    <string name="error_no_api_key">주변 검색 설정이 아직 안 됐어요.\n지도에서 찾아보세요.</string>
+    <string name="error_no_location">위치를 알 수 없어요.\n지도에서 찾아보세요.</string>
+    <string name="error_search">주변 검색이 잠시 안 돼요.\n지도에서 찾아보세요.</string>
+    <string name="error_unauthorized">카카오 API 키를 확인해 주세요.</string>
+    <string name="error_quota">카카오 API 사용량을 넘었어요.\n지도에서 찾아보세요.</string>
+    <string name="error_no_place">근처에서 찾지 못했어요.\n지도에서 찾아보세요.</string>
+
+    <!-- 설정 화면 -->
+    <string name="settings_guide_title">이 앱은 이렇게 써요</string>
+    <string name="settings_guide_body">1. 화면 한가운데 큰 버튼을 손가락으로 누른 채로 말합니다.\n2. 말이 끝나면 손가락을 뗍니다.\n3. 연락처에 있는 이름이면 바로 전화가 걸립니다.\n4. 연락처에 없으면 근처 가게를 찾아 전화를 겁니다.\n\n예) \"아들한테 전화해\"  \"김철수\"  \"근처 약국\"</string>
+    <string name="settings_kakao_title">주변 가게 찾기 설정</string>
+    <string name="settings_kakao_body">근처 가게의 전화번호를 찾으려면 카카오 REST API 키가 필요해요. 키는 개발자센터(developers.kakao.com)에서 무료로 받을 수 있고, 이 핸드폰 안에만 저장됩니다.</string>
+    <string name="settings_kakao_key_hint">카카오 REST API 키 붙여넣기</string>
+    <string name="settings_kakao_key_built_in">앱에 키가 포함되어 있어요</string>
+    <string name="settings_kakao_key_saved">이 핸드폰에 키를 저장했어요</string>
+    <string name="settings_kakao_key_empty">아직 키가 없어요</string>
+    <string name="settings_save">저장</string>
+    <string name="settings_test">연결 확인</string>
+    <string name="settings_test_running">확인 중…</string>
+    <string name="settings_test_ok">연결됐어요. 첫 번째 결과: %1$s</string>
+    <string name="settings_test_fail">연결 안 됨: %1$s</string>
+    <string name="settings_voice_test">소리 확인</string>
+    <string name="settings_voice_test_text">안녕하세요. 똥강아지입니다. 이렇게 들리면 잘 되는 거예요.</string>
+    <string name="settings_permission_title">권한 상태</string>
+    <string name="settings_privacy_title">개인정보 안내</string>
+    <string name="settings_privacy_body">이 앱은 말소리와 연락처, 위치를 핸드폰 안에서만 사용합니다. 앱이 직접 서버로 보내거나 저장하지 않아요. 자세한 내용은 개인정보처리방침을 봐 주세요.</string>
+    <string name="settings_version">버전 %1$s</string>
+    <string name="settings_close">닫기</string>
+    <string name="settings_open_confirm_title">설정을 열까요?</string>
+    <string name="settings_open_confirm_message">이 화면은 평소에 쓸 필요가 없어요.\n꼭 필요할 때만 열어 주세요.</string>
+    <string name="settings_open">열기</string>
+    <string name="settings_cancel">닫기</string>
+</resources>

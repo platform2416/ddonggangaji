@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 배경: 아주 어두운 남색 (눈부심 없이 대비가 큼) -->
+    <color name="bg">#0E1B2C</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#C7D6E6</color>
+
+    <!-- 큰 버튼: 대기 / 듣는 중 / 확인 중 -->
+    <color name="ptt_idle">#1D6FD0</color>
+    <color name="ptt_idle_pressed">#1557A6</color>
+    <color name="ptt_listening">#0B7A3B</color>
+    <color name="ptt_listening_pressed">#075C2C</color>
+    <color name="ptt_busy">#3B4B60</color>
+
+    <!-- 선택 버튼은 흰 바탕 + 진한 글씨 -->
+    <color name="choice_bg">#FFFFFF</color>
+    <color name="choice_bg_pressed">#DCE7F3</color>
+    <color name="choice_text">#0E1B2C</color>
+
+    <color name="brand_blue">#1D6FD0</color>
+    <color name="white">#FFFFFF</color>
+</resources>
