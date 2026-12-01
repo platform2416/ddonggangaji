@@ -26,7 +26,7 @@ jobs:
           java-version: '17'
 
       - name: Android SDK 준비
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Android SDK 구성 요소 설치 (안드로이드 15 / 빌드 도구 35)
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
