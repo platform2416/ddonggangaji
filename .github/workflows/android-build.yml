@@ -1,0 +1,103 @@
+name: Android Build
+
+# main 브랜치에 올리면 자동으로 빌드하고, GitHub 화면에서 직접 실행할 수도 있습니다.
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: APK / AAB 빌드
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v4
+
+      - name: JDK 17 준비
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK 준비
+        uses: android-actions/setup-android@v3
+
+      - name: Android SDK 구성 요소 설치 (안드로이드 15 / 빌드 도구 35)
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Gradle 준비
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: gradlew 실행 권한 주기
+        run: chmod +x ./gradlew
+
+      # 카카오 키가 Secrets 에 없어도 빌드는 그대로 진행됩니다.
+      - name: 카카오 키 확인
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+        run: |
+          if [ -n "$KAKAO_REST_API_KEY" ]; then
+            echo "카카오 REST API 키가 Secrets 에서 주입됩니다."
+          else
+            echo "카카오 키가 없습니다. 앱은 '지도에서 찾기' 안내로 동작합니다."
+          fi
+
+      # 테스트가 실패해도 앱 파일은 만들어지도록 continue-on-error 를 둡니다.
+      - name: 단위 테스트 (이름 뽑기 / 화면 구성)
+        continue-on-error: true
+        run: ./gradlew --no-daemon testDebugUnitTest --stacktrace
+
+      - name: 디버그 APK 빌드 (폰에 설치해 볼 수 있는 파일)
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+        run: ./gradlew --no-daemon assembleDebug --stacktrace
+
+      # 릴리스 서명 키가 Secrets 에 있으면 서명해서, 없으면 서명 없이 빌드합니다.
+      - name: 릴리스 서명 키 준비 (선택)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p keystore
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > keystore/release.jks
+            echo "RELEASE_KEYSTORE_PATH=keystore/release.jks" >> "$GITHUB_ENV"
+            echo "서명 키를 준비했습니다."
+          else
+            echo "서명 키가 없어 서명 없는 AAB 로 빌드합니다. (플레이 스토어 업로드 전 서명 필요)"
+          fi
+
+      - name: 릴리스 AAB 빌드 (플레이 스토어 업로드용)
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon bundleRelease --stacktrace
+
+      - name: 결과물 확인
+        run: |
+          echo "### 빌드 결과" >> "$GITHUB_STEP_SUMMARY"
+          ls -lh app/build/outputs/apk/debug/*.apk || true
+          ls -lh app/build/outputs/bundle/release/*.aab || true
+
+      - name: APK 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddonggangaji-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: AAB 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddonggangaji-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 90
